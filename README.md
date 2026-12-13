@@ -8,4 +8,4 @@ For the Chirikov standard map we give a lower bound on expansion at time n outsi
 
 Paper: [finite-time-expansion-and-sparse-random-kicks-for-the-standard-map.pdf](finite-time-expansion-and-sparse-random-kicks-for-the-standard-map.pdf)
 
-DOI: [10.5281/zenodo.25157089](https://doi.org/10.5281/zenodo.25157089)
+DOI: [10.5281/zenodo.25157088](https://doi.org/10.5281/zenodo.25157088)
