@@ -1,0 +1,571 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{cleveref.sty}{\usepackage[capitalise,nameinlink]{cleveref}}{}
+\ifdefined\cref\else
+  \def\reftypethm{Theorem}\def\reftypelem{Lemma}\def\reftypeprop{Proposition}
+  \def\reftypesec{Section}\def\reftypeeq{Equation}\def\reftypecor{Corollary}
+  \def\labeltype#1:#2\relax{\csname reftype#1\endcsname}
+  \DeclareRobustCommand{\cref}[1]{\labeltype#1\relax~\ref{#1}}%
+\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Finite-time expansion and sparse random kicks for the~standard~map}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the Chirikov standard map we give a lower bound on expansion at time $n$ outside a set of probability $C_\delta n\log K/K^4$ or less, for uniform initial conditions and uniform $k\in[K+\delta,K+\pi-\delta]$, $K\in\pi\mathbb N$, $0<\delta<\pi/2$.
+For $n=o(K^4/\log K)$ the log derivative norm divided by $n\log k$ tends to one in probability.
+For fixed $k$ in this interval the exceptional area is at most $C_\delta n/K^{7/2}$, and for all sufficiently large $k$ it is at most $Cn/k^2$.
+Four independent kicks of size $\exp(-c'K^4)$ followed by $\lfloor cK^4/\log K\rfloor$ deterministic steps in each cycle give almost sure lower growth rate at least $(\log k)/2$ on at least three quarters of this parameter interval.
+A tridiagonal eigenvalue count isolates the obstruction to deterministic growth in a logarithmic integral below an exponentially small scale.
+Positivity of the unperturbed metric entropy remains open.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} 37D25, 37H15, 37J40, 47B36.
+
+\noindent\textit{Keywords.} standard map, finite-time Lyapunov exponents, random perturbations, Jacobi matrices, logarithmic capacity.
+
+\section{Introduction}
+Write $\mathbb T=\mathbb R/(2\pi\mathbb Z)$ and let $\mu$ denote normalized area on $\mathbb T^2$.
+The Chirikov standard map sends $(x,y)$ to
+$(x+y+k\sin x,y+k\sin x)$, with both coordinates taken modulo $2\pi$.
+Sinai's conjecture asks for positive metric entropy with respect to $\mu$ at large parameters.
+The derivative can expand a vector by a factor of order $k$ in one step and lose much of the accumulated expansion at a later visit to a critical strip.
+We estimate these losses over a time interval growing with $k$.
+
+For background on the map see \cite{Chirikov,CS}. Duarte~\cite{Duarte} showed that for a residual set of large parameters the map has elliptic islands, so uniform hyperbolicity fails, and Gorodetski~\cite{Gorodetski} proved that for topologically generic large parameters the set of orbits with nonzero Lyapunov exponents has full Hausdorff dimension.
+Blumenthal, Xue and Young~\cite{BXY} established positive Lyapunov exponents, close to $\log k$, under small random perturbations of the standard map, and Blumenthal, Xue and Yang~\cite{BXYang} extended this to coupled standard maps.
+Berger and Carrasco~\cite{BC} proved that coupling the standard map with a fast hyperbolic system gives a robustly nonuniformly hyperbolic system.
+Fresh noise at successive iterates is unavailable along a long deterministic stretch.
+Our estimate concerns the logarithm of the derivative norm, for which cancellation across a single visit can affect an entire stretch.
+We group close visits in pairs and vary the parameter while holding the two derivative values fixed.
+The second angle outside a pair then moves at speed comparable to $k$.
+This gives a bound of order $k^{-4}\log k$ per position for the expected number of failed expansion tests.
+
+\subsection{Statements}
+
+In coordinates $(x,x-y)$ the map and its derivative are
+\begin{equation}\label{eq:map}
+ T_k(x,z)=(F_k(x)-z,x),\quad F_k(x)=2x+k\sin x,\quad
+ A(x)=\begin{pmatrix}a(x)&-1\\1&0\end{pmatrix},\quad a(x)=2+k\cos x .
+\end{equation}
+Use Euclidean norms and natural logarithms. Write $F=F_k$ and
+$(x_j,x_{j-1})=T_k^j(x_0,x_{-1})$. Define
+\[
+ L_n(k)=\int_{\mathbb T^2}\log\|DT_k^n\|\,d\mu .
+\]
+Fix $0<\delta<\pi/2$ and put
+\begin{equation}\label{eq:interval}
+ K=\pi r,\qquad I=[K+\delta,K+\pi-\delta],\qquad r\in\mathbb N .
+\end{equation}
+We take $r$ sufficiently large in terms of $\delta$. Denote by $\mathbb E_I$ normalized integration in $k$ over $I$ and by $\mathbb P,\mathbb E$ the product probability and expectation for this parameter law and $\mu$.
+
+\begin{theorem}\label{thm:finite}
+For each integer $n\ge1$ there is a nonnegative measurable $b_n$ on $I$ such that
+\begin{equation}\label{eq:mean}
+ \frac{L_n(k)}n\ge\log(k/2)-b_n(k)\log K,\qquad
+ \mathbb E_I b_n\le C_\delta\left(\frac1K+\frac{n\log K}{K^4}\right).
+\end{equation}
+More precisely, there is a nonnegative $R$ with $\mathbb E R\le C_\delta n\log K/K$ such that, except on a set of probability at most $C_\delta n\log K/K^4$,
+\begin{equation}\label{eq:vector}
+ \log\|DT_k^n e_1\|\ge\sum_{j=0}^{n-1}\log |a(x_j)|-R,\qquad e_1=(1,0).
+\end{equation}
+If $n=o(K^4/\log K)$ then $\log\|DT_k^n\|/(n\log k)$ tends to one in probability.
+\end{theorem}
+
+A kick replaces $F_k(x)$ by $F_k(x)+\omega$ in \cref{eq:map}, with $\omega$ uniform on $[-\epsilon,\epsilon]$ and $0<\epsilon\le1$. Kicks are independent. Repeat a cycle of four kicked steps followed by $n$ unperturbed steps, and denote the composition of the first $j$ steps by $\Phi_j$.
+
+\begin{theorem}\label{thm:kicks}
+For every $k\ge2$, $n\ge1$, fixed initial point $z$ and fixed unit vector $v$, almost surely
+\begin{align}
+ \frac{L_n(k)-\log(1/\epsilon)-4\log(k+4)-C}{n+4}
+ &\le\liminf_{j\to\infty}\frac{\log\|D\Phi_j(z)v\|}{j}\notag\\
+ &\le\limsup_{j\to\infty}\frac{\log\|D\Phi_j(z)\|}{j}
+ \le\frac{L_n(k)+4\log(k+4)}{n+4},\label{eq:kicks}
+\end{align}
+where $C$ is absolute.
+There are $c,c'>0$ depending only on $\delta$ such that, with
+\[
+ n=\lfloor cK^4/\log K\rfloor,\qquad \epsilon=\exp(-c'K^4),
+\]
+the lower limit is at least $(\log k)/2$ for $k$ in a subset of $I$ of relative length at least $3/4$, with the same almost sure quantifiers.
+\end{theorem}
+
+For the spectral statement, keep the orbit unchanged and let $A_j(w)$ be $A(x_j)$ with upper left entry $a(x_j)-w$. For $w\in\mathbb C$ put
+\[
+ \lambda_k(w)=\lim_{n\to\infty}\frac1n
+ \int\log\|A_{n-1}(w)\cdots A_0(w)\|\,d\mu.
+\]
+The integrated log norms are subadditive by invariance of $\mu$. For any fixed $m$, division of $n$ into blocks of length $m$ and a remainder bounds the limit superior by the mean per step for length $m$. Taking the infimum proves existence of the limit and its equality to that infimum. In particular $\lambda_k(0)=\lim_n L_n(k)/n$.
+
+Let $J_n$ be the real symmetric tridiagonal matrix with diagonal $(a(x_j))_{0\le j<n}$ and both adjacent diagonals equal to $-1$. Write $\nu_{k,n}$ for its empirical eigenvalue measure averaged over $\mu$, with mass $1/n$ per eigenvalue counted with multiplicity. Below we establish weak convergence to a probability $\nu_k$. Use $\log^+ t=\max(0,\log t)$ for $t>0$.
+
+\begin{theorem}\label{thm:spectral}
+There are positive $c_0,c_1,c_2$ depending only on $\delta$ such that for $\rho=c_0 K^{-3}$,
+\begin{equation}\label{eq:count}
+ \mathbb E_I\nu_{k,n}((-\rho,\rho))\le C_\delta\frac{\log K}{K^4}
+ \quad(n\ge1),\qquad
+ \mathbb E_I\nu_k((-\rho,\rho))\le C_\delta\frac{\log K}{K^4}.
+\end{equation}
+For $k$ in a subset of $I$ of relative length at least $3/4$, every real $|E|\le\rho/2$ satisfies
+\begin{equation}\label{eq:tail}
+ \lambda_k(E)+
+ \int\log^+\frac{\exp(-c_1 K^4)}{|s-E|}\,d\nu_k(s)
+ \ge \tfrac34\log k .
+\end{equation}
+On the same parameter set, the exceptional set
+\[
+ \mathcal X_k=\{E\in[-\rho/2,\rho/2]:\lambda_k(E)\le\tfrac12\log k\}
+\]
+has both length and logarithmic capacity at most $\exp(-c_2 K^4)$.
+\end{theorem}
+
+The two parameter sets in \cref{thm:kicks} and \cref{thm:spectral} have intersection of relative length at least $1/2$.
+Only $E=0$ gives the derivative of the original map along the given orbit. This point may belong to $\mathcal X_k$.
+In particular, the results leave positivity of the metric entropy of the unperturbed map open.
+
+\section{A tridiagonal expansion test}\label{sec:test}
+
+Write $a_j=a(x_j)$, so $x_{j+1}=F(x_j)-x_{j-1}$. Any consecutive pair of angles has uniform product law at fixed $k$ by area preservation. The recursion is symmetric under time reversal, and the same law holds for a string read backwards. The first component of $DT_k^n e_1$ is $\det J_n$, since both obey the recurrence $u_{j+1}=a_j u_j-u_{j-1}$ with $u_{-1}=0,u_0=1$.
+
+Choose a sufficiently large absolute constant $D\ge1000$, fixed before taking $K$ large. All implicit constants may depend on $\delta$ and the fixed $D$ unless declared absolute. A site is \emph{weak} if $|a_j|<D$ and \emph{good} otherwise. Weak angles are within $O(D/K)$ of one of $\pi/2,3\pi/2$, called the critical angles.
+
+\begin{lemma}\label{lem:geometry}
+There are small $\beta,\eta>0$ depending only on $\delta$ with the following properties.
+\begin{enumerate}
+\item If a site is weak and a neighbour satisfies $|a|\le 2\beta K$, the opposite neighbour has $|a|\ge 4\beta K$.
+\item If $x_0$ is weak and $|a_1|\le\eta\sqrt K$, then $|a_2|\ge4\beta K$.
+\end{enumerate}
+Both hold on the interval $I$ enlarged at each end by $\delta/4$.
+\end{lemma}
+\begin{proof}
+At distance $u$ from a critical angle $w$ we have
+$F(x)=2w+k\sin w+O(u+Ku^2)$ in a local lift.
+The sum of any two critical angles is in $\pi\mathbb Z$, whereas $2w+k\sin w$ is at distance at least $3\delta/4$ from this lattice. In the first case use the expansion at the weak site and the bound $O(\beta+1/K)$ on the distance of the given neighbour from a critical angle. In the second case expand at $x_1$, whose distance from a critical angle is $O(\eta/\sqrt K+1/K)$. Taking $\eta,\beta$ small, the angle to be estimated stays at distance at least $\delta/4$ from both critical angles in either case. Decreasing $\beta$ if needed gives the stated bounds.
+\end{proof}
+
+Within the finite string $0,\ldots,n-1$, put adjacent weak sites in pairs. Also pair two weak sites with a single intervening good site if its $|a|$ is at most $\beta K$. By \cref{lem:geometry} each exterior neighbour of such a pair has $|a|\ge4\beta K$ and hence no weak site belongs to two pairs. Leave other weak sites as singletons. The word \emph{group} refers to a pair or a singleton.
+
+\subsection{Eliminating good sites}
+
+Eliminate the principal block of all good sites by a Schur complement. On a good run, the diagonal entry of its inverse at an endpoint is given by iterating $z\mapsto1/(a_j-z)$ from zero at the far end, as follows by eliminating one site at a time. Each value has modulus at most $(|a_j|-1)^{-1}$. The absolute value of the inverse entry between the two endpoints equals the reciprocal absolute determinant by cofactor expansion and is bounded by
+\begin{equation}\label{eq:weight}
+ t=\prod_{j\ {\rm in\ run}}(|a_j|-1)^{-1}.
+\end{equation}
+Indeed the determinant is the product of the successive elimination pivots.
+The log absolute determinant of the run is at least
+\[
+ \sum_{j\ {\rm in\ run}}\log|a_j|-C\sum_{j\ {\rm in\ run}}|a_j|^{-2}.
+\]
+For an elimination from right to left the loss at each step is at most $C/(|a_j||a_{j+1}|)$ by the reciprocal bound, with no loss at the rightmost step. These formulas include runs of length one. Thus each nonempty good side of a weak site subtracts its endpoint inverse from the diagonal, and two weak sites across a good run have coupling of modulus at most $t$.
+
+We introduce auxiliary diagonal entries which depend continuously on the phases even when a run changes length. In each exterior direction use the entire remaining string, including weak sites. For a rightward side compute
+\begin{equation}\label{eq:clip}
+ R_n=0,\qquad R_j=h(a_j-R_{j+1}),\qquad
+ h(z)=\frac{z}{\max((D-1)^2,z^2)}.
+\end{equation}
+Use reversed indices for leftward sides. At the first good site of the side use its $R_j$ as the subtraction, taking zero on an absent side. On a run to the boundary this is exact. On a run between groups the discrepancy is at most $t^2$ since the input discrepancy at the far end is at most one and each good step satisfies
+\[
+ \left|\frac1{a_j-z}-\frac1{a_j-z'}\right|
+ \le (|a_j|-1)^{-2}|z-z'|\qquad (|z|,|z'|\le 1/(D-1)).
+\]
+Internal pair entries are kept exact. For a singleton with exterior subtractions $r_-,r_+$ the auxiliary scalar is $p=a_j-r_--r_+$. For a pair with weak values $u,v$ and exterior subtractions $r_-,r_+$ use
+\begin{equation}\label{eq:pair}
+ H=\begin{pmatrix}u-r_--b&-b_*\\-b_*&v-r_+-b\end{pmatrix},
+\end{equation}
+where $(b,b_*)=(0,1)$ for adjacent sites and $b=b_*=1/a_{\rm mid}$ for a pair with middle site of value $a_{\rm mid}$. Write $\sigma$ for the least singular value of an auxiliary group block, equal to $|p|$ for a singleton. Always $\sigma\le D+4$.
+
+\begin{lemma}\label{lem:lip}
+For the finite continued fraction in \cref{eq:clip}, with preceding angle $z$, initial angle $x$ and parameter $k$, the differential along paths satisfies
+\begin{equation}\label{eq:lip}
+ |dR|\le 10KD^{-2}(|dz|+|dx|+|dk|).
+\end{equation}
+In particular at fixed $k$ and with one neighbour fixed, on a weak arc the singleton pivot as a function of $u=a_j$ differs from $u$ by a function of Lipschitz constant less than $1/4$.
+\end{lemma}
+\begin{proof}
+Put $s=\max(D,|a(x)|)$. The local Lipschitz bound for $h$ at $a(x)-R_{\rm next}$ is at most $4/s^2$. Also
+$|da|\le2K|dx|+|dk|$ and $|d(F(x)-z)|\le s|dx|+|dk|+|dz|$.
+Inserting the inductive bound for $R_{\rm next}$ gives \cref{eq:lip}, starting with zero at the boundary. The estimates hold almost everywhere along smooth paths by local Lipschitz continuity and give difference bounds by integration. They apply globally with periodic phase arguments. At fixed $k$ the weak angle varies at speed at most $2/K$ in $u$ and its other neighbour at speed at most $2D/K$. Applying \cref{eq:lip} on each side gives the last assertion.
+\end{proof}
+
+\subsection{Tests and their consequences}
+
+Fix a sufficiently large constant $L$ depending on $\delta$ and $D$. Use these tests.
+\begin{enumerate}
+\item Require $\sigma\ge K^{-3}$ on singletons and $\sigma\ge K^{-2}$ on pairs.
+\item On each exterior side of a pair facing another group require
+\begin{equation}\label{eq:side}
+ \sigma\ge\frac{L}{K\max(1,|a(y)|)},
+\end{equation}
+where $y$ is the angle two positions out from the pair endpoint on that side.
+\item Across a good run between singletons require $|pp'|\ge L^2 t^2$ for their pivots $p,p'$. Across a good run between a pair and a singleton require $|p|\ge Lt$ on the singleton.
+\end{enumerate}
+Let $N$ be the number of weak sites and $Q$ the number of individual failed tests, counting a failure on each relevant group, side or intervening run separately.
+
+\begin{lemma}\label{lem:test}
+If $Q=0$ then
+\begin{equation}\label{eq:det}
+ \log|\det J_n|\ge \sum_{j=0}^{n-1}\log|a_j|-
+ C\left(N\log K+\sum_{|a_j|\ge D}|a_j|^{-2}\right).
+\end{equation}
+For arbitrary $Q$, at most $C Q$ eigenvalues of $J_n$ belong to $(-c_0 K^{-3},c_0 K^{-3})$ for an absolute $c_0>0$.
+\end{lemma}
+\begin{proof}
+If a pair faces a run with a group at its other end, the first exterior site has size at least $4\beta K$. If there is only one good site, $y$ is weak. Otherwise the second good site contributes another factor to \cref{eq:weight}. In both cases \cref{eq:side} implies $\sigma\ge c_\delta Lt$, with the fixed $D$ absorbed in the constant. Hence at each run where both endpoints pass their tests, the two group minima $\sigma,\sigma'$ satisfy
+\begin{equation}\label{eq:ratios}
+ \frac{t}{\sqrt{\sigma\sigma'}}\le C_\delta/L,\qquad
+ \frac{t^2}{\sigma}\le (D+4)C_\delta^2/L^2.
+\end{equation}
+The second bound follows from the first since $\sigma'\le D+4$.
+
+Let $H_0$ be the block diagonal matrix of the auxiliary blocks and $S$ the Schur complement. When all tests pass, multiply $S$ on both sides by $|H_0|^{-1/2}$, where $|H_0|=(H_0^2)^{1/2}$. The normalized $H_0$ is symmetric orthogonal. By \cref{eq:ratios} each normalized off-diagonal block of the error has norm at most $C_\delta/L$, and the change on a diagonal block per incident run has norm at most $(D+4)C_\delta^2/L^2$. Each group has at most two neighbours. The largest row sum of block norms bounds the error norm by symmetry and $2uv\le u^2+v^2$. Choose $L$ so this is below $1/2$. All singular values of the normalized $S$ are then at least $1/2$. Undoing the normalization gives
+$|\det S|\ge 2^{-N}|\det H_0|\ge 2^{-N} K^{-3N}$.
+Combining with the good determinants and $|a_j|<D$ on weak sites gives \cref{eq:det}.
+
+If tests fail, delete the weak sites of the groups involved in each failure and of their immediate neighbouring groups. This costs at most a constant number of indices per failure. Keep every good site. The new Schur complement is the corresponding principal submatrix of $S$. Every retained group still has the estimates in \cref{eq:ratios} for its original incident runs, including the diagonal estimates for runs whose other group was removed. Thus the same normalization gives an inverse norm at most $2K^3$ for the retained complement. The good block $G$ has inverse norm at most $1/(D-2)$ by the diagonal bound and the two shifts of norm at most one. Its coupling to the retained weak sites has norm at most two. The triangular elimination matrices and their inverses therefore have norm at most $1+2/(D-2)$. The retained principal submatrix of $J_n$ has inverse norm at most $C K^3$. Empty blocks are omitted throughout.
+
+Take $c_0<1/C$. If the original spectral subspace for $(-c_0 K^{-3},c_0 K^{-3})$ had dimension greater than the number of deletions, it would contain a nonzero vector vanishing on the deleted coordinates. Applying the retained principal submatrix to its restriction would give a vector of norm less than $c_0K^{-3}$ times the original norm, a contradiction.
+\end{proof}
+
+\section{Counting failed tests}
+
+\begin{proposition}\label{prop:count}
+For all $n\ge1$,
+\begin{equation}\label{eq:Q}
+ \mathbb E Q\le C_\delta n\,\frac{\log K}{K^4}.
+\end{equation}
+\end{proposition}
+
+We prove \cref{prop:count} in the next three subsections. The density of $a(x)$ for uniform $x$ is $O(1/K)$ on $|a|\le K/2$, by change of variables on the two branches of the cosine. For the singleton test $|p|\ge K^{-3}$, fix one neighbouring angle, using the orbit outside the string if needed. The central angle has uniform conditional law. By \cref{lem:lip} the bad portion in its weak variable $u$ has length $O(K^{-3})$ on each arc. The probability is $O(K^{-4})$ per site at every $k\in I$.
+
+\subsection{Two weak endpoints at fixed parameter}\label{sec:endpoints}
+
+Consider weak endpoints separated by $m\ge1$ good sites. Fix their weak arcs and set $u,v$ equal to the two endpoint values of $a$. At each intermediate position $j$ specify a shell $s_j\le |a_j|<2s_j$, where $s_j=D\,2^\ell$, $\ell\ge0$. Partition each shell into a bounded number of intervals on which $F$ and $a$ are monotone, cutting at the chosen angular origin. The length of each interval is at most $C s_j/K$ by the derivative of $a$ for small shells and the circumference for large ones. Using representatives in $[0,2\pi)$, fix the integer in
+\[
+ F(x_j)=x_{j-1}+x_{j+1}+2\pi l_j
+\]
+at each such site. There are at most $C(1+s_j^2/K)$ choices including the interval, since $F$ has variation at most $C s_j^2/K$ on it. These constants are absolute.
+
+The chosen data specify at most one interior string for the endpoints. Indeed two strings on these intervals satisfy
+\[
+ s_j|\Delta x_j|\le|\Delta x_{j-1}|+|\Delta x_{j+1}|.
+\]
+The maximum difference is attained at an endpoint, and the interior differences are at most $2/D$ times that maximum. This also proves the Lipschitz estimate on a domain that may have several components. Write
+\[
+ T_m=\prod_{j=1}^m(s_j-1)^{-1}.
+\]
+The angular area element on each branch is at most $C K^{-2}T_m\,du\,dv$. To see this, fix the first endpoint and differentiate the recurrence with respect to the first intermediate angle. The derivative of the last endpoint is the determinant on the intervening good run, in particular nonzero, with inverse modulus at most $T_m$. The remaining two factors come from the weak changes of variables. Local inversion and the uniqueness above justify change of variables on each branch. Interval boundaries can be assigned once, and the original single-angle boundary events have zero area.
+
+If an endpoint is a singleton, its pivot differs from its own variable by a function of Lipschitz constant less than $1/4$ in $(u,v)$ in maximum norm. In fact the endpoint angles change by at most $2/K$ times the maximum variable change. At either exterior neighbour, given by $F$ of the endpoint minus the nearest inside angle, this bound becomes $(2D+2)/K$ by the preceding difference estimate. Apply \cref{eq:lip} in both directions. Consequently the maps $(u,v)\mapsto(p,p')$ for two singletons and $(u,v)\mapsto(p,v)$ for one singleton on the left have Lipschitz inverses on their images, with an absolute bound. Such an inverse increases area by at most an absolute factor, as follows by square coverings. In particular, using $t\le T_m$, the respective failure probabilities on a branch are at most
+\begin{equation}\label{eq:branch}
+ C K^{-2} T_m^3(1+m\log K),\qquad C K^{-2} T_m^2 .
+\end{equation}
+Indeed the area where $|pp'|\le L^2 T_m^2$ in a bounded square is at most $C T_m^2(1+|\log T_m|)$ by integration in one coordinate. The single-pivot condition $|p|\le LT_m$ costs area at most $C T_m$. We may ignore additional restrictions defining the groups when bounding these areas.
+
+For the first expression in \cref{eq:branch}, summing $T_m$ over all branches costs at most $C_0^m$ for an absolute $C_0$, by summing $C(1/s+s/K)$ over dyadic $s$ up to $k+2$ at each position. If $m=1$ between singletons, the intermediate size exceeds $\beta K$ by the grouping rule. Thus $\sum T_1^3=O(K^{-2})$. If $m\ge2$, either both end shells have sizes at least $\eta\sqrt K/2$ or the inward neighbour of a smaller end shell has size at least $2\beta K$ by \cref{lem:geometry}. It follows that
+\[
+ T_m\le C_\delta K^{-1}(D-1)^{-(m-2)}.
+\]
+Taking $D$ large enough that $C_0/(D-1)^2<1/2$, we can sum the first bound in \cref{eq:branch} over all branches and all lengths at a cost $O(K^{-4}\log K)$ per starting index.
+
+For the second expression in \cref{eq:branch}, suppose a pair is on the left and a singleton on the right, reversing the string if necessary. Use the rightmost weak site of the pair as the left endpoint. Its first exterior shell has size at least $2\beta K$. For $m\ge3$, the last shell has size at least $\eta\sqrt K/2$ or the penultimate has size at least $2\beta K$. The sum of squared weights at one position, including the choices of integers and intervals, is bounded by a sum of $C(1/s^2+1/K)$. Over $s\ge cK$ it is $O_c(1/K)$, over $s\ge c\sqrt K$ it is $O_c(\log K/K)$, and unrestricted it is at most $C(D^{-2}+\log K/K)$ with absolute $C$. Choose $D$ so that the unrestricted bound is below $1/2$ for large $K$. The two specified positions are distinct. Summing $T_m^2$ for $m\ge3$ therefore costs $O(K^{-2}\log K)$.
+
+This estimate includes $m=2$ if the last shell has size at least $\eta\sqrt K/2$. For $m=2$ with smaller last shell $s$, the first angle inside the run equals $F$ of the second minus the weak endpoint on the right. By the critical angle expansion of \cref{lem:geometry} it lies in a bounded number of arcs of length $O(s^2/K)$. Hence the first lift has $O(s^2)$ choices, the second has $O(1)$, and $T_2^2\le C/(K^2s^2)$. Summing over $s$ gives the same bound. This leaves the one-site run from a pair to a singleton, as well as the tests on the pairs themselves.
+
+\subsection{Coordinates for a pair}
+
+Fix the two weak arcs of a pair and its variables $u,v\in[-D,D]$. Allow $k$ to vary over $I$ enlarged by $\delta/4$ at both ends. Denote the weak angles by $x,z$. Each has speed at most $2/K$ in its own variable and $k$-derivative $O_D(K^{-2})$ at fixed $u,v$, by differentiating the defining equation for $a$. For adjacent sites the angular area element at fixed $k$ is at most $CK^{-2}\,du\,dv$.
+
+For the other type of pair choose a continuous lift and branch of its middle angle $q$ satisfying $F(q)=x+z$ modulo $2\pi$, and put $B=|a(q)|$. Initially $B\le\beta K$. Every branch meeting the original restrictions extends across the enlarged parameter interval and the full weak square. Indeed $B\ge\eta\sqrt K$ by \cref{lem:geometry} since both endpoints are weak. Implicit differentiation gives
+\begin{equation}\label{eq:B}
+ |\partial_k q|\le C/B,\quad
+ |\partial_{u,v}q|\le C/(KB),\quad
+ |\partial_k B^2|\le CK,\quad |\partial_{u,v}B^2|\le C,
+\end{equation}
+where the subscript $u,v$ denotes either derivative. In particular the change of $B^2$ on continuation along coordinate segments is $O_D(K)$, so $B\le2\beta K$ for large $K$. On the chosen side of the nearby extremum of $F$ the lift stays in a fixed critical neighbourhood and cannot reach that extremum. Thus the monotone inverse continues uniquely throughout the box. The lower bound on $B^2$ also makes its values comparable along a branch. The angular area element is bounded by $CK^{-2}\,du\,dv/B$ as in \cref{sec:endpoints}. The sum over branches of $\sup 1/B$ is bounded, by counting at a fixed reference point with $O(1+s^2/K)$ choices per dyadic shell $s\le B<2s$. We include the adjacent case with weight one.
+
+Choose either side and relabel so that $x$ is the endpoint on that side. Let $h_0$ be its inward angle, either $z$ or $q$, and set
+\[
+ p_0=F(x)-h_0,\qquad y=F(p_0)-x .
+\]
+These are the first and second exterior angles, defined by the recurrence even beyond the ends of the string. On the enlarged box $|a(p_0)|\ge4\beta K$. With continuous lifts and $u,v$ fixed,
+\[
+ \partial_k p_0=\sin x+O_D(K^{-1/2}),\qquad
+ c_\delta K\le|\partial_k y|\le C K .
+\]
+The first estimate follows from the inward angle bounds and $a(x)=O(D)$, and the second follows from $\partial_k y=a(p_0)\partial_k p_0+\sin p_0-\partial_k x$. The speeds of $p_0$ and $y$ in either weak variable are $O_D(1/K)$ and $O_D(1)$ respectively.
+
+We can therefore use $\theta=y\bmod 2\pi$ in place of $k$ at a fixed lift integer, with $|dk/d\theta|\le C/K$ and $|\partial_{u,v}k|\le C/K$ at fixed $\theta$. There are $O(K)$ such integers. For fixed $\theta$ each lift meeting the original box admits the inverse across the full weak square. In fact changing $u,v$ moves $y$ by $O_D(1)$, whereas the enlargement at each end of $I$ provides variation at least $c_\delta K\delta/4$.
+
+\subsection{Tests at pairs and the last singleton case}
+
+For a pair test, replace each present exterior subtraction in \cref{eq:pair} by $1/a(p_0)$ on its side, retaining zero on absent sides. The matrix changes in norm by at most $C/K^2$ by the strong exterior bound and the reciprocal formula. At fixed $\theta$ and lift as above, this new matrix is $\operatorname{diag}(u,v)$ plus a matrix with Lipschitz constant $o(1)$ in operator norm. Indeed on either exterior side the angle has speed $O_D(1/K)$ in $u,v$ after incorporating the change of $k$. Its reciprocal derivative value $1/a(p_0)$ thus has speed $O_D(K^{-2})$. For the middle reciprocal the speed is $O_D(B^{-3})$ by \cref{eq:B} and $|\partial_{u,v} k|\le C/K$. The off-diagonal in the adjacent case is constant.
+
+Along each line of fixed $u-v$ parametrized by $u$, both ordered eigenvalues of the replacement matrix increase with difference quotient at least $1/2$. This follows from the variational characterization of eigenvalues applied to a positive scalar increment plus an error of at most half that increment in norm. By slicing along these lines the area where its least singular value is at most $h$ is $O_D(h)$. The replacement error can be added to any threshold. Thus failure of the pair minimum or one directional test costs at most
+\begin{equation}\label{eq:paircost}
+ \frac{C}{K^2}\int_0^{2\pi}
+ \left(\frac1{K^2}+\frac1{K\max(1,|2+K\cos\theta|)}\right)d\theta
+ \le C\frac{\log K}{K^4}.
+\end{equation}
+Here the sum of chart weights is bounded, the $O(K)$ lifts cancel the Jacobian bound $C/K$, and changing $k$ to $K$ inside the maximum changes it by only a bounded factor. The integral estimate follows from the density bound for $2+K\cos\theta$. For the pair minimum we may use either exterior direction even if that side lies outside the string.
+
+Finally a singleton separated from a pair by just one good site is at $y$. Failure on the singleton requires $|p|\le C/K$ since $|a(p_0)|\ge4\beta K$. Fix $u,v$ and vary $k$ on a lift where $y$ is in a weak arc. The derivative of $a(y)$ has fixed sign and modulus at least $(K/2)|\partial_k y|$ there. The other neighbour of $y$ is $F(y)-p_0$ and has speed at most $D|\partial_k y|+O(1)$. By \cref{eq:lip} the two auxiliary subtractions together have speed at most $(K/4)|\partial_k y|$ for $D$ large. The restriction $|p|\le C/K$ hence has parameter length $O(K^{-3})$ per arc. There are $O(K)$ arcs. Multiplication by the angular factor $O(K^{-2})$ after summing the charts gives probability $O(K^{-4})$.
+
+All these costs are per choice of a starting index and one of a bounded number of orientations and pair types. Summing over the string proves \cref{prop:count}.
+
+\subsection{From tests to expansion}
+
+\begin{proof}[Proof of \cref{thm:finite}]
+The error subtracted in \cref{eq:det} has expectation at fixed $k$ bounded by $Cn\log K/K$, by the one-angle density bound. Use it as $R$. Then \cref{lem:test} and \cref{prop:count} give \cref{eq:vector}, ignoring the null sets with an $a_j=0$.
+
+The angular mean of $\log|a(x)|$ is $\log(k/2)$ for $k>2$. Indeed, factor $z^2+(4/k)z+1$ on $z=e^{ix}$. The two roots have modulus one and the log distance to each has mean zero. This last identity follows from $\int_0^{\pi/2}\log\sin t\,dt=-(\pi/2)\log 2$, obtained by adding the equal integral of $\log\cos t$ and using the double angle identity.
+
+Let $q_n(k)=\mu\{Q>0\}$. On failed strings use $\|DT_k^n\|\ge1$ by determinant one and $\sum_j\log|a_j|\le n\log(k+4)$. Thus \cref{eq:mean} holds with
+$b_n(k)=C_\delta/K+q_n(k)\log(k+4)/\log K$ by \cref{prop:count}.
+The log norm per step is at most $\log(k+4)$, so Markov's inequality on the deficit from this upper bound gives the probability assertion.
+\end{proof}
+
+\section{Bounds for individual parameters}
+
+\begin{proposition}\label{prop:fixed}
+For each sufficiently large $k$, \cref{eq:vector} holds with exceptional area at most $n f(k)$ and $\int R\,d\mu\le C n\log k/k$, where one may take
+\[
+ f(k)=
+ \begin{cases}
+ C/k^2 &\text{for all large }k,\\
+ C_\delta/K^{7/2} &\text{for }k\in I .
+ \end{cases}
+\]
+In either case $L_n(k)/n\ge\log(k/2)-C\log k/k-n f(k)\log(k+4)$.
+\end{proposition}
+\begin{proof}
+For arbitrary large $k$, discard all strings with adjacent weak sites. The cost is $O(n/k^2)$ by the uniform law of consecutive positions. Use only singleton groups, with $k$ in place of $K$ in the tests. The singleton minimum estimate and the endpoint calculations in \cref{sec:endpoints} up to the branch area bound do not need separation from $\pi\mathbb Z$. The cost per branch for the product test is at most
+$Ck^{-2}T_m^3(1+|\log T_m|)\le C'k^{-2}T_m^2$.
+The squared weights including all interval and lift choices have sum below $1/2$ per intermediate position for large $D,k$. Summing the geometric series proves the first bound.
+
+Now let $k\in I$ and use the pairing rule with $U=K^{3/5}$ in place of the cutoff $\beta K$ for the middle site. Exterior neighbours still have $|a|\ge4\beta K$ by \cref{lem:geometry}, and the proof of \cref{lem:test} applies. Between two singletons with one intermediate site the shell size is at least $U/2$. Thus
+\[
+ \sum T_1^3\le C\sum_{s\ge U/2}\left(s^{-3}+(sK)^{-1}\right)
+ \le C(U^{-3}+(KU)^{-1})
+\]
+over dyadic shells and branch choices. By \cref{eq:branch} this costs $O(K^{-7/2})$ per starting site since $K^{-2}\log K/(KU)=O(K^{-7/2})$. The estimates for at least two intermediate sites remain unchanged.
+
+Consider the fixed-$k$ pair charts above. For a pair with one intervening site let $B$ now denote a dyadic reference size of the middle derivative modulus at the reference point. The actual size is comparable to $B$ over the square by \cref{eq:B}. Here $c_\delta\sqrt K\le B\le C_\delta U$ and there are $O_\delta(B^2/K)$ branches per shell. For either type of pair, the first exterior angle $p_0$ ranges over an arc of length $O_D(1/K)$ on each chart by its derivative bounds. If a singleton lies one good site away from the pair, this intervening site is $p_0$. Hence $F(p_0)$ has range of bounded length in a lift and there are only $O_D(1)$ choices of integers and monotone pieces in the endpoint argument for this run. The second bound in \cref{eq:branch} with $T_1=O_\delta(1/K)$ costs $O_\delta(K^{-4})$ per pair chart. The total is $O_\delta(K^{-4}(1+U^2/K))=O_\delta(K^{-7/2})$.
+
+For any pair the minimum test costs $O_\delta(K^{-4})$ in total by the same diagonal line slicing as in \cref{eq:paircost}, now at fixed $k$ and with the same bounded sum of chart weights. Consider first \cref{eq:side} for an adjacent pair. Let $x,z$ be the weak angles with $x$ facing the tested side, $u=a(x)$ and $v=a(z)$. Write $\xi,\zeta$ for their critical angles, $\sigma_0=\sin\xi$, $\tau_0=\sin\zeta$, and $q_0=2\xi+\sigma_0 k-\zeta$. Set $p_0=F(x)-z$, $y=F(p_0)-x$. Put $\max(1,|a(y)|)$ in a dyadic shell $[S,2S)$ with $S\ge1$. Failure forces the determinant of the pair matrix with exterior reciprocal replacements to be $O_\delta(1/(KS))$, since the replacement error is $O_\delta(K^{-2})$, $S\le2K$ and all entries are bounded. In particular $uv=1+O_\delta(1/K)$, so $|u|\ge1/(2D)$ and $v=1/u+O_\delta(1/K)$. The derivative in $v$ of this determinant equals $u+O_\delta(1/K)$ throughout the square, since the reciprocal terms have size $O_\delta(1/K)$ and derivatives $O_\delta(K^{-2})$. At each eligible $u$ the length of the $v$-slice is at most $C_\delta/(KS)$.
+
+On this set the expansions of the weak angles and of $F$ give
+\begin{align*}
+ x&=\xi+\sigma_0(2-u)/k+O_D(k^{-3}),\\
+ F(x)&=2\xi+\sigma_0 k+\sigma_0(2-u^2/2)/k+O_D(k^{-3}),\\
+ p_0&=q_0+H_1(u)/k+O_\delta(k^{-2}),\\
+ y&=F(q_0)-\xi+\cos(q_0)H_1(u)+O_\delta(k^{-1}),\\
+ H_1(u)&=\sigma_0(2-u^2/2)-\tau_0(2-1/u).
+\end{align*}
+Here $|\cos q_0|=|\sin k|\ge\sin\delta$.
+On $1/(2D)\le|u|\le D$, $H_1'(u)=-\sigma_0 u-\tau_0/u^2$ vanishes only at $u^3=-\tau_0/\sigma_0$, where $H_1''=-3\sigma_0$. The preimage of an interval of length $\ell\le1$ therefore has length $O_D(\sqrt\ell)$. Indeed, outside the $\sqrt\ell$-neighbourhood of the critical point the derivative is bounded below in modulus by $c_D\sqrt\ell$ on each of a bounded number of monotone pieces. For $S\le K/8$ the shell condition locates $y$ within $O(S/K)$ of a critical angle. The range of $H_1$ is bounded, so only $O_D(1)$ translates occur. The possible $u$ have length $O_\delta(\sqrt{S/K})$, which also holds for larger $S$ by enlarging the constant. Multiply by the $v$-slice length and the area factor $C/K^2$ and sum the resulting $C_\delta K^{-7/2} S^{-1/2}$ over dyadic shells. This gives the required bound for adjacent pairs.
+
+It remains to estimate \cref{eq:side} when the middle site is present. Keep $x,z,\xi,\sigma_0,u,v,S$ as above, use $q$ for the middle angle, and write $p_0=F(x)-q$, $y=F(p_0)-x$ as in the pair charts. On each branch the replacement matrix in \cref{eq:pair} is $\operatorname{diag}(u,v)$ plus an $O_\delta(1/B)$ perturbation of Lipschitz constant $o(1)$. Failure requires its least singular value to be $O_\delta(1/(KS))$. Thus $|u|\le C_\delta/B$ or $|v|\le C_\delta/B$, by the triangle inequality for the action on unit vectors. On each line $v-u$ constant the set of eligible $u$ has length $O_\delta(1/(KS))$ by eigenvalue monotonicity.
+
+If $|u|\le C_\delta/B$, then $|\partial_u y|\le C_\delta(|u|+1/B)$ by differentiating $p_0$ and using \cref{eq:B}. Consequently $y(u,v)=y(0,v)+O_\delta(B^{-2})$ on lifts. At $u=0$ we have
+\[
+ |\partial_v y|=|a(p_0)\partial_v z/a(q)|\asymp_\delta 1/B ,
+\]
+with constant derivative sign. Since $B^{-2}\le C_\delta/K$, the shell condition restricts $y(0,v)$ to within $O_\delta(S/K)$ of the critical angles. The range of the lift is bounded. The eligible $v$ lie in a bounded number of intervals of total length $O_\delta(BS/K)$, so the eligible differences $v-u$ occupy length $O_\delta(BS/K+1/B)$.
+
+If $|v|\le C_\delta/B$, put $q_1=2\xi+\sigma_0 k-q(0,0)$. Now $q(u,v)-q(0,0)=O_D(1/(KB))$ by \cref{eq:B}, so expansion of the two exterior angles gives
+\[
+ y=F(q_1)-\xi+\cos(q_1)\sigma_0(2-u^2/2)+O_\delta(1/B).
+\]
+Since $p_0=q_1+O_D(1/K)$, the strong exterior bound gives $|\cos q_1|\ge c_\delta$. The possible $u$ therefore lie in a bounded number of intervals of total length $O_\delta(\sqrt{S/K}+B^{-1/2})$ by the square-root bound for the inverse image under $u\mapsto u^2$. The same estimate holds for $v-u$ after enlarging these intervals by $C_\delta/B$ on both sides.
+
+Multiply the two resulting width bounds by the slice length $C_\delta/(KS)$, the angular area factor $C/(K^2 B)$ and the branch count $C_\delta B^2/K$. Summing the dyadic $S$ gives a cost per middle shell bounded by
+\[
+ C_\delta K^{-4} B\left(\frac{B\log K}{K}+\frac1B+K^{-1/2}+B^{-1/2}\right).
+\]
+Summing over dyadic $B\le C_\delta U$ gives
+$O_\delta(K^{-4}(U^2\log K/K+\log K+U/\sqrt K+\sqrt U))=O_\delta(K^{-7/2})$.
+This completes the second probability bound. In both cases the last assertion follows as in the proof of \cref{thm:finite}.
+\end{proof}
+
+\section{Four kicks between deterministic stretches}
+
+\begin{proof}[Proof of \cref{thm:kicks}]
+Let $M=k+4$. Both $A(x)$ and its inverse have norm at most $M$. Start a cycle with a unit vector $v$ at $z=(x_0,x_{-1})$. The first four positions satisfy
+\[
+ x_i=F(x_{i-1})-x_{i-2}+\omega_i,\qquad 1\le i\le4 .
+\]
+Their joint density relative to unnormalized angular volume is at most $(2\epsilon)^{-4}$ by successive translation. Both projections of the support obtained by deleting $x_1$ or $x_2$ have volume at most $C M\epsilon^3$. Indeed after deleting $x_1$, the range of $x_2$ has length at most $2(M+1)\epsilon$, $x_3$ given $x_2$ has range of length at most $4\epsilon$, and $x_4$ given $x_2,x_3$ has range of length at most $2\epsilon$. Deleting $x_2$ gives corresponding bounds $2\epsilon,2(M+1)\epsilon,4\epsilon$ for $x_1,x_3,x_4$.
+
+At $(x_4,x_3)$ let $e$ be a measurable unit right singular vector for the largest singular value of $B=DT_k^n(x_4,x_3)$. For unequal singular values take the first nonzero column of $B^t B-\lambda_{\min}(B^t B)\mathrm{Id}$, normalized to length one, where $\lambda_{\min}$ denotes the smaller eigenvalue. Otherwise use $e_1$. Put
+\[
+ Y=A(x_1)A(x_0)v,\qquad Z=A(x_2)^t A(x_3)^t e,\qquad P=Z\cdot Y.
+\]
+With $x_3,x_4$ fixed, $P$ is affine separately in $a_1,a_2$, with derivatives $P_{a_1}=Z_1Y_2$ and $P_{a_2}=-Z_2Y_1$. The squared determinant of $Y,Z$ is at most $2P_{a_1}^2+2P_{a_2}^2$. Hence
+\[
+ P^2+2P_{a_1}^2+2P_{a_2}^2\ge\|Y\|^2\|Z\|^2\ge M^{-8}.
+\]
+Write $S=\min(|\sin x_1|,|\sin x_2|)$ and let $\mathbb P_z,\mathbb E_z$ refer to the kicks in this cycle. We claim
+\begin{equation}\label{eq:slice}
+ \mathbb P_z(|P|<t S)\le\min(1,C M^4 t/\epsilon),\qquad t>0.
+\end{equation}
+For $t\le M^{-4}/3$ the event requires one slope of modulus at least $M^{-4}/3$. For slope $i$, hold the other three angles fixed. The slope is constant on the slice, and the possible $x_i$ satisfy
+\[
+ |\cos x_i-c|<3M^4t|\sin x_i|/k
+\]
+for some real $c$. The set $|\cos x-c|<h|\sin x|$ has length at most $4\pi h$. Project $c$ onto $[-1,1]$, which can only enlarge the set, and write the result as $\cos u$, $0\le u\le\pi$. On $[0,\pi]$ concavity gives $\sin((x+u)/2)\ge\sin x/2$ and $|\sin((x-u)/2)|\ge|x-u|/\pi$. The cosine difference formula implies $|x-u|<\pi h$. Reflect for the other semicircle. Combine this length bound with the two projection volumes and the joint density, using $M/k\le3$. For larger $t$ the bound follows by increasing $C$. This proves \cref{eq:slice}.
+
+Almost surely $S>0$. Integrating \cref{eq:slice} gives
+$\mathbb E_z\log^+(S/|P|)\le\log(1/\epsilon)+4\log M+C$.
+Define $h(z)=\mathbb E_z\log\|B\|$ and $d(z)=\mathbb E_z(-\log S)$. They are bounded for fixed parameters since each new angle given its past has density at most $(2\epsilon)^{-1}$ and $-\log|\sin x|$ is integrable. Each kicked step preserves area, so $\int h\,d\mu=L_n(k)$ and $\int d\,d\mu\le 2\log2$.
+The norm after the cycle is at least $\|B\||P|$ by projection onto $e$. The conditional expected log gain in any incoming direction is therefore bounded below by
+\begin{equation}\label{eq:gain}
+ h(z)-d(z)-\log(1/\epsilon)-4\log M-C.
+\end{equation}
+
+We justify averaging over cycle starts. The last two kicks, in output coordinates $(x_3,x_4-F(x_3))$, give
+\[
+ (F(x_2)-x_1,-x_2)+(\omega_3,\omega_4).
+\]
+Both the input and output coordinate changes preserve area. Convolution by the two independent translations has norm strictly below one on mean-zero $L^2(\mu)$. On integer frequencies $(r,s)$ its multipliers are $\operatorname{sinc}(r\epsilon)\operatorname{sinc}(s\epsilon)$, where $\operatorname{sinc}(0)=1$ and $\operatorname{sinc}(x)=\sin x/x$ otherwise. Off $(0,0)$ their supremum in modulus is less than one since each nonzero frequency factor has modulus below one and tends to zero as the frequency tends to infinity. Density of trigonometric polynomials gives the norm bound. Other steps act by contractions by invariance and Jensen's inequality. Thus the transition operator of cycle starts has mean-zero $L^2$ norm at most some $\gamma<1$.
+
+Under initial law $\mu$, any bounded real mean-zero observable $f$ of the cycle starts has covariance at lag $\ell$ bounded in modulus by $\gamma^\ell\|f\|_2^2$. This follows from the transition operator bound and Cauchy--Schwarz. The variance of the sum over $N$ starts is $O_f(N)$ for fixed parameters. Chebyshev's inequality and summation over $N=j^2$ give almost sure convergence of averages to zero along squares. Boundedness fills the gaps between squares. The resulting averaging statements for $h,d$ after centering hold from any fixed start because the last two kicks give an absolutely continuous law after one cycle, and future cycles depend on the past only through the current position for these observables.
+
+At each cycle normalize the incoming vector. Its log gain has absolute value at most $(n+4)\log M$. Subtracting the conditional mean given all preceding cycles gives bounded pairwise orthogonal differences by iterated expectation. The same variance and squares argument gives a vanishing average for the differences. Apply \cref{eq:gain} to obtain the lower bound. For the upper bound sum the cycle bounds $4\log M+\log\|B\|$ and use the same argument with conditional mean $4\log M+h(z)$. An incomplete cycle changes either log by at most $(n+4)\log M$ since the inverse norms satisfy the same bounds. This gives \cref{eq:kicks}.
+
+Finally choose $c$ sufficiently small in the specified $n$ that $\mathbb E_I b_n\le1/32$ by \cref{eq:mean}. On at least three quarters of $I$ we have $b_n\le1/8$. Taking $c'\le c/16$ gives $(\log(1/\epsilon)+4\log M+C)/n\le(\log K)/8$ for large $K$. As $n/(n+4)$ tends to one, the claimed lower bound follows.
+\end{proof}
+
+\begin{corollary}\label{cor:fixed}
+With $f$ as in \cref{prop:fixed}, for each indicated parameter one may take
+$n=\lfloor1/(16f(k))\rfloor$ and $\epsilon=\exp(-n\log k/16)$ to get the same almost sure lower bound $(\log k)/2$ for large $k$.
+For fixed $k\ge2$, if $\log(1/\epsilon_n)=o(n)$, the lower and upper growth rates in \cref{eq:kicks} tend to $\lambda_k(0)$ as $n\to\infty$, almost surely over a countable sequence of experiments.
+\end{corollary}
+\begin{proof}
+Insert the bound in \cref{prop:fixed} into \cref{eq:kicks}, using $nf(k)\le1/16$ and $n\to\infty$ as $k\to\infty$. For the last assertion intersect the probability-one events for all $n$ and use $L_n(k)/n\to\lambda_k(0)$ in both bounds.
+\end{proof}
+
+\section{The remaining logarithmic tail}
+
+We give a direct argument for the logarithmic potential identity used here, the Thouless formula. For background on Jacobi matrices and dynamically defined potentials see \cite{Teschl,Damanik}.
+
+\begin{lemma}\label{lem:thouless}
+For each $k\ge2$ the probabilities $\nu_{k,n}$ converge weakly to $\nu_k$ and
+\begin{equation}\label{eq:log}
+ \lambda_k(E)=\int \log|s-E|\,d\nu_k(s)
+ \qquad (E\in\mathbb R).
+\end{equation}
+\end{lemma}
+\begin{proof}
+All measures have support in $[-k-4,k+4]$ by the norm bound on $J_n$. For a fixed integer $l\ge0$, the diagonal entries of $J_n^l$ involve only sites at distance at most $l$. Except for at most $2l$ boundary positions their means are the same, independent of $n$, by invariance. Each entry is bounded by $(k+4)^l$. Therefore every moment converges. Weak compactness of probabilities on a compact interval and polynomial approximation give a unique weak limit.
+
+For $w=E+i\eta$ with $\eta>0$ and $n\ge2$, the upper left entry of the transfer product is $\det(J_n-w\,\mathrm{Id})$. By the recurrence its other entries, up to sign, are the determinants with the first, last or both endpoint indices deleted, taking the empty determinant as one. Division by the upper left entry gives, up to signs, the corresponding principal minors of $(J_n-w\,\mathrm{Id})^{-1}$ on the deleted indices. Indeed eliminating the retained principal block gives the determinant ratio by inversion of the Schur complement. All principal blocks are invertible at $w$ by real symmetry. The inverse of the full matrix has norm at most $1/\eta$ by orthogonal diagonalization. The three ratios are thus bounded by $\eta^{-1},\eta^{-1},\eta^{-2}$. The log norm differs from the log absolute determinant by a bounded amount independent of $n$. Weak convergence then gives $\lambda_k(w)=\int\log|s-w|\,d\nu_k(s)$.
+
+The modulus of each entry at $E$ is at most its modulus at $E+i\eta$, since all roots of each determinant are real. Comparison with the Frobenius norm bounds the real operator norm by $\sqrt2$ times the complex one. Taking the limit gives $\lambda_k(E)\le\lambda_k(E+i\eta)$. Conversely $\lambda_k$ is upper semicontinuous as an infimum of continuous normalized integrated log norms. These are continuous by compactness and invertibility. Thus $\lambda_k(E)=\lim_{\eta\downarrow0}\lambda_k(E+i\eta)$. Monotone convergence after subtraction from a fixed upper bound gives \cref{eq:log}. The integral is finite since all products have determinant one and $\lambda_k(E)\ge0$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:spectral}]
+The finite count in \cref{eq:count} follows from \cref{lem:test} and \cref{prop:count} upon dividing by $n$. Approximate the indicator of the open interval from below by continuous functions bounded by one and use \cref{lem:thouless} to obtain the limit estimate. All integrals here are measurable by the finite-dimensional formulas and passage to limits. On a set of relative length at least $3/4$ in $I$,
+\begin{equation}\label{eq:mass}
+ \nu_k((-\rho,\rho))\le C'_\delta\log K/K^4
+\end{equation}
+by Markov's inequality.
+
+For $|E|\le\rho/2$ the outer integral satisfies
+\begin{equation}\label{eq:outer}
+ \int_{|s|\ge\rho}\log|s-E|\,d\nu_k(s)
+ \ge\log(k/2)-C\log K/K.
+\end{equation}
+Indeed the continuous test function $f(s)=\log\max(\rho/2,|s-E|)$ agrees with the integrand on the outer set and is nonpositive inside. In increasing order the eigenvalues of $J_n$ differ from the sorted diagonal by at most two by the min-max principle applied to the two shifts. At an eigenvalue corresponding in this order to $a_j$ we therefore have $f\ge\log\max(\rho/2,|a_j|-3)$. The angular mean of the latter is at least $\log(k/2)-C\log K/K$. The loss relative to $\log|a_j|$ is at most $C\log K$ on $|a_j|\le6$, a set of probability $O(1/K)$. For $|a_j|>6$ it is bounded by $6/|a_j|$, with integral $O(\log K/K)$ by the density bound up to $K/2$ and a bound of $12/K$ thereafter. Weak convergence for $f$ proves \cref{eq:outer}.
+
+Put $b=\exp(-c_1 K^4)$. Replacing $\log|s-E|$ by $\log\max(b,|s-E|)$ on the inner interval gives a contribution at least $-C'_\delta c_1\log K$ by \cref{eq:mass}. There is no change outside that interval. Together with \cref{eq:log} and \cref{eq:outer} this gives \cref{eq:tail} for small enough $c_1$ and large $K$.
+
+For $E\in\mathcal X_k$ the integral of $\log^+(b/|s-E|)$ in \cref{eq:tail} is at least $(\log k)/4$. Only $|s|<\rho$ contributes. For each $s$ the integral of the same kernel in $E$ over the line is $2b$. Tonelli's theorem and \cref{eq:mass} give
+\[
+ |\mathcal X_k|\,(\log k)/4\le 2b\,C'_\delta\log K/K^4 .
+\]
+
+Define logarithmic capacity as $\exp(-\inf_\alpha I(\alpha))$ with
+$I(\alpha)=\iint\log(1/|x-y|)\,d\alpha(x)d\alpha(y)$, taking the infimum over probabilities carried by the exceptional set, with capacity zero for infinite infimum. The set is Borel by upper semicontinuity. For a finite-energy $\alpha$, restrict to points of the set where its potential $\int\log(1/|x-y|)\,d\alpha(y)$ is at most $2I(\alpha)$ and renormalize to $\alpha'$. At least half the mass remains by nonnegativity of the kernel on the interval. The potential of $\alpha'$ is at most $4I(\alpha)$ on this subset and hence on its closure by lower semicontinuity. For $|s|<\rho$ choose a nearest point $t$ of the closure. Every $x$ in the closure satisfies $|t-x|\le2|s-x|$, so the potential at $s$ is at most $4I(\alpha)+\log 2$. On these intervals $\log^+(b/|s-x|)\le\log(1/|s-x|)$. Integrating the lower bound for the tail against $\alpha'$ and using Tonelli once more gives
+\[
+ (\log k)/4\le (4I(\alpha)+\log 2)\,C'_\delta\log K/K^4 .
+\]
+Thus $I(\alpha)\ge c K^4$, which completes both estimates after decreasing $c_2$.
+\end{proof}
+
+
+\section*{Open problems}
+\begin{enumerate}
+\item Can the integral in \cref{eq:tail} at $E=0$ be bounded by $(\log k)/2$ on a positive-measure parameter set? The counting estimate controls mass at radius $c_0K^{-3}$ but gives no decay rate inside the exponential scale.
+\item Can one iterate the grouping of weak sites? Deleting groups at failed tests bounds an eigenvalue count. It discards the interactions that determine the next scale of small eigenvalues.
+\item Can the fourth-power time estimate be obtained for individual parameters away from $\pi\mathbb Z$? The fixed-parameter argument loses a square root at the critical point of $H_1$.
+\item Can the time scale at parameters close to $\pi\mathbb Z$ be extended beyond the quadratic bound of \cref{prop:fixed}? There the separation of exterior neighbours in \cref{lem:geometry} can fail.
+\item Do fewer than four independent kicks suffice for the comparison in \cref{eq:kicks} with the same logarithmic loss? The slope estimate uses two freely varying internal angles while the two final angles are held fixed.
+\end{enumerate}
+
+\section*{Code and data availability}
+{\raggedright No computer code is used in the proofs. The source files and the compiled paper are at
+\texttt{https://github.com/yspennstate/\allowbreak finite-\allowbreak time-\allowbreak expansion-\allowbreak and-\allowbreak sparse-\allowbreak random-\allowbreak kicks-\allowbreak for-\allowbreak the-\allowbreak standard-\allowbreak map}.\par}
+
+\section*{Acknowledgments}
+This work was done with over a hundred AI agents, OpenAI Codex and Claude (Anthropic), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}. The Brain held the earlier arguments, the calculations and the objections raised in the
+audits, so that each agent started from the work of the agents before it.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, from which Sinai's question on metric entropy of the Chirikov standard map was taken. Results known before this work are
+those of Chirikov and Shepelyansky, Blumenthal, Xue and Young, and the classical spectral theory surveyed in \cite{Teschl,Damanik}, Duarte~\cite{Duarte}, Gorodetski~\cite{Gorodetski}, Blumenthal, Xue and Young~\cite{BXY}, Blumenthal, Xue and Yang~\cite{BXYang} and Berger and Carrasco~\cite{BC}, as cited; the quantitative expansion theorem (including its sparse perturbation and spectral consequences) and its proof are new. Over a hundred AI
+agents, OpenAI Codex and Claude (Anthropic), worked on this research program at different times, connected to Math
+Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}; the Brain kept
+the arguments, the calculations and the objections raised in the audits, so that each agent started from the work of
+the agents before it. For the present paper an OpenAI Codex agent (model gpt-6.3-astra, reasoning effort
+ultra) developed the finite-time estimates by Schur complements and parameter averaging, derived the spectral count and wrote the manuscript. A second Codex agent (model gpt-6.3-astra, reasoning effort ultra), working independently, developed the four-kick comparison, the fixed-parameter estimates and the capacity bound,
+and the two agents checked each other's manuscripts line by line until both accepted the present text. No proof assistant was used.
+The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation
+and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+\bibitem[BC]{BC} P.~Berger and P.~D.~Carrasco, \emph{Non-uniformly hyperbolic diffeomorphisms derived from the standard map}, Comm. Math. Phys. \textbf{329} (2014), 239--262. \url{https://doi.org/10.1007/s00220-014-1932-1}, arXiv:1211.3380.
+\bibitem[BXY]{BXY} A.~Blumenthal, J.~Xue and L.-S.~Young, \emph{Lyapunov exponents for random perturbations of some area-preserving maps including the standard map}, Ann. of Math. (2) \textbf{185} (2017), 285--310. \url{https://doi.org/10.4007/annals.2017.185.1.5}, arXiv:1701.07583.
+\bibitem[BXYa]{BXYang} A.~Blumenthal, J.~Xue and Y.~Yang, \emph{Lyapunov exponents for random perturbations of coupled standard maps}, Comm. Math. Phys. \textbf{389} (2022), 121--151. \url{https://doi.org/10.1007/s00220-021-04256-y}, arXiv:2004.10626.
+\bibitem[Chi]{Chirikov} B.~V.~Chirikov, \emph{A universal instability of many-dimensional oscillator systems}, Physics Reports \textbf{52} (1979), 263--379. \url{https://doi.org/10.1016/0370-1573(79)90023-1}
+\bibitem[CS]{CS} B.~Chirikov and D.~Shepelyansky, \emph{Chirikov standard map}, Scholarpedia \textbf{3} (2008), 3550. \url{https://doi.org/10.4249/scholarpedia.3550}
+\bibitem[Dam]{Damanik} D.~Damanik, \emph{Schr\"odinger operators with dynamically defined potentials}, Ergodic Theory and Dynamical Systems \textbf{37} (2017), 1681--1764. \href{https://arxiv.org/abs/1410.2445}{arXiv:1410.2445}.
+\bibitem[Dua]{Duarte} P.~Duarte, \emph{Plenty of elliptic islands for the standard family of area preserving maps}, Ann. Inst. H. Poincar\'e Anal. Non Lin\'eaire \textbf{11} (1994), 359--409. \url{https://doi.org/10.1016/S0294-1449(16)30180-9}.
+\bibitem[Gor]{Gorodetski} A.~Gorodetski, \emph{On stochastic sea of the standard map}, Comm. Math. Phys. \textbf{309} (2012), 155--192. \url{https://doi.org/10.1007/s00220-011-1365-z}, arXiv:1007.1474.
+\bibitem[Tes]{Teschl} G.~Teschl, \emph{Jacobi Operators and Completely Integrable Nonlinear Lattices}, Mathematical Surveys and Monographs, vol.~72, American Mathematical Society, 2000. \url{https://doi.org/10.1090/surv/072}
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, October 2026. \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+\end{document}
