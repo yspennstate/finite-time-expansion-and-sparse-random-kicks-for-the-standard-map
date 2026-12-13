@@ -43,7 +43,7 @@ Write $\mathbb T=\mathbb R/(2\pi\mathbb Z)$ and let $\mu$ denote normalized area
 The Chirikov standard map sends $(x,y)$ to
 $(x+y+k\sin x,y+k\sin x)$, with both coordinates taken modulo $2\pi$.
 Sinai's conjecture asks for positive metric entropy with respect to $\mu$ at large parameters.
-Slijep\v{c}evi\'c~\cite{Slij} proved that the metric entropy is $\log k+O(1)$ for all $k\ge\exp(2^{50000})$, in the normalization $x\mapsto x+y+k\sin 2\pi x$, and credits an earlier OpenAI preprint with positivity above a non-effective threshold; Berger and Turaev~\cite{BT} constructed $C^\infty$ perturbations of the standard map with positive metric entropy. The bounds below are finite-time estimates at moderate parameters, which these results do not give.
+Slijep\v{c}evi\'c~\cite{Slij} proved that the metric entropy is $\log k+O(1)$ for all $k\ge\exp(2^{50000})$, in the normalization $x\mapsto x+y+k\sin 2\pi x$, and positivity above a non-effective threshold is claimed in an earlier OpenAI preprint~\cite{OAent}; Berger and Turaev~\cite{BT} constructed $C^\infty$ perturbations of the standard map with positive metric entropy. The bounds below are finite-time estimates at moderate parameters, which these results do not give.
 The derivative can expand a vector by a factor of order $k$ in one step and lose much of the accumulated expansion at a later visit to a critical strip.
 We estimate these losses over a time interval growing with $k$.
 
@@ -542,7 +542,7 @@ These entities are included in the funding declaration above.
 \section*{Declaration of generative AI and AI-assisted technologies}
 This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
 project, its goals and its list of problems, from which Sinai's question on metric entropy of the Chirikov standard map was taken. Results known before this work are
-those of Chirikov and Shepelyansky, Blumenthal, Xue and Young, and the classical spectral theory surveyed in \cite{Teschl,Damanik}, Duarte~\cite{Duarte}, Gorodetski~\cite{Gorodetski}, Blumenthal, Xue and Young~\cite{BXY}, Blumenthal, Xue and Yang~\cite{BXYang} and Berger and Carrasco~\cite{BC}, Berger and Turaev~\cite{BT} and Slijep\v{c}evi\'c~\cite{Slij}, as cited; the quantitative expansion theorem (including its sparse perturbation and spectral consequences) and its proof are new. Over a hundred AI
+those of Chirikov and Shepelyansky, Blumenthal, Xue and Young, and the classical spectral theory surveyed in \cite{Teschl,Damanik}, Duarte~\cite{Duarte}, Gorodetski~\cite{Gorodetski}, Blumenthal, Xue and Young~\cite{BXY}, Blumenthal, Xue and Yang~\cite{BXYang} and Berger and Carrasco~\cite{BC}, the OpenAI preprint~\cite{OAent}, Berger and Turaev~\cite{BT} and Slijep\v{c}evi\'c~\cite{Slij}, as cited; the quantitative expansion theorem (including its sparse perturbation and spectral consequences) and its proof are new. Over a hundred AI
 agents, OpenAI Codex and Claude (Anthropic), worked on this research program at different times, connected to Math
 Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}; the Brain kept
 the arguments, the calculations and the objections raised in the audits, so that each agent started from the work of
@@ -554,6 +554,7 @@ and any remaining error, and assumes full and sole scholarly responsibility.
 
 \begin{thebibliography}{99}
 \bibitem[BC]{BC} P.~Berger and P.~D.~Carrasco, \emph{Non-uniformly hyperbolic diffeomorphisms derived from the standard map}, Comm. Math. Phys. \textbf{329} (2014), 239--262. \url{https://doi.org/10.1007/s00220-014-1932-1}, arXiv:1211.3380.
+\bibitem[OA]{OAent} OpenAI, \emph{Positive metric entropy for the standard map at large parameters}, preprint, 23 September 2026. \url{https://github.com/openai/math/blob/main/preprints/Positive-Metric-Entropy-for-the-Standard-Map-at-Large-Parameters-September-23-2026/paper.pdf}.
 \bibitem[BT]{BT} P.~Berger and D.~Turaev, \emph{On Herman's positive entropy conjecture}, Adv. Math. \textbf{349} (2019), 1234--1288. \url{https://doi.org/10.1016/j.aim.2019.04.002}.
 \bibitem[Sli]{Slij} S.~Slijep\v{c}evi\'c, \emph{Positivity of metric entropy of the standard map at large parameters}, arXiv:2611.09361.
 \bibitem[BXY]{BXY} A.~Blumenthal, J.~Xue and L.-S.~Young, \emph{Lyapunov exponents for random perturbations of some area-preserving maps including the standard map}, Ann. of Math. (2) \textbf{185} (2017), 285--310. \url{https://doi.org/10.4007/annals.2017.185.1.5}, arXiv:1701.07583.
